@@ -3,8 +3,10 @@
 - Intended for Liferay DXP 7.4 U38 with compile time and runtime JDK 11.
 
 ## Setup Steps ##
+- Set blockResponse to true or false as needed.
+  - Both will log the real response, but setting it to true will not return the real response to the caller.
 - Build the JAR.
-- Deploy the JAR and confirm it start as expected.
+- Deploy the JAR and confirm it starts as expected.
 
 ## Testing using a 'vanilla' Liferay DXP 7.4 U38 ##
 Sample GET curl command based request for countries based on the URLs provided as Guest:
