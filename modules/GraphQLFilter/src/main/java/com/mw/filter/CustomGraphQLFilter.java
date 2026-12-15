@@ -44,6 +44,8 @@ public class CustomGraphQLFilter extends BaseFilter {
 			HttpServletRequest request, HttpServletResponse response,
 			FilterChain filterChain)
 		throws Exception {
+		
+		boolean blockResponse = false;
 
 		CachedBodyHttpServletRequest wrappedRequest =
 			new CachedBodyHttpServletRequest(request);
@@ -64,9 +66,13 @@ public class CustomGraphQLFilter extends BaseFilter {
 				"GraphQL [%s %s] | Request: %s | Status: %d | Response: %s",
 				request.getMethod(), request.getRequestURI(), requestPayload,
 				wrappedResponse.getStatus(), responsePayload));
-
-		response.getOutputStream().write(responseBytes);
-		response.getOutputStream().flush();
+		
+		if (blockResponse) {
+			response.sendError(HttpServletResponse.SC_FORBIDDEN);	
+		} else {
+			response.getOutputStream().write(responseBytes);
+			response.getOutputStream().flush();	
+		}
 	}
 
 	@Override
