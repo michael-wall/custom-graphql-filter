@@ -1,0 +1,3 @@
+Bundle-Name: custom-graphql-filter
+Bundle-SymbolicName: com.mw.filter.CustomGraphQLFilter
+Bundle-Version: 1.0.0
