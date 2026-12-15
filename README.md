@@ -7,16 +7,16 @@
 - Deploy the JAR and confirm it start as expected.
 
 ## Testing using a 'vanilla' Liferay DXP 7.4 U38 ##
-Sample request for countries based on the URLs provided as Guest:
+Sample GET curl command based request for countries based on the URLs provided as Guest:
 ```
 curl.exe -i --path-as-is "http://localhost:8080/o/;a/graphql?query=%7bcountries%28page%3a1%2cpageSize%3a1%29%7btotalCount%7d%7d"
 ```
 Sample logging output:
-- Note the HTTP 200 Response where the Response payload contains {"exception":{"errno":401},"code":"Unauthorized"}
+- Note the HTTP 200 Response, where the Response payload contains {"exception":{"errno":401},"code":"Unauthorized"}
 ```
 2026-12-15 16:40:55.571 INFO  [http-nio-8080-exec-3][CustomGraphQLFilter:65] GraphQL [GET /o/;a/graphql] | Request:  | Status: 200 | Response: {"errors":[{"message":"Exception while fetching data (/countries) : java.lang.SecurityException","locations":[],"errorType":"DataFetchingException","path":null,"extensions":{"exception":{"errno":401},"code":"Unauthorized"}}],"data":{"countries":null}}```
 ```
-Sample request for countries based on the URLs provided, as valid user:
+Sample GET curl command based request for countries based on the URLs provided, as valid user:
 ```
 curl.exe -i -u test@liferay.com:xxxxxxx -X POST http://localhost:8080/o/graphql -H "Content-Type: application/json" -d "{\"query\":\"{ countries(page: 1, pageSize: 5) { totalCount items { id name a2 } } }\"}"
 ```
